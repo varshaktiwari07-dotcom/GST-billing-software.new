@@ -1,0 +1,82 @@
+:root {
+    --primary: #2c3e50;
+    --secondary: #3498db;
+    --light: #f4f4f4;
+    --dark: #333;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body { background-color: var(--light); height: 100vh; overflow: hidden; }
+
+/* Login */
+.login-container {
+    display: flex; justify-content: center; align-items: center; height: 100vh;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+.login-box {
+    background: white; padding: 2rem; border-radius: 10px; text-align: center; width: 300px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.login-box input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; }
+.login-box button { width: 100%; padding: 10px; background: var(--secondary); color: white; border: none; cursor: pointer; }
+
+/* App Layout */
+.app-container { display: flex; height: 100vh; }
+
+/* Sidebar */
+.sidebar { width: 250px; background: var(--primary); color: white; display: flex; flex-direction: column; }
+.brand { font-size: 1.5rem; padding: 1.5rem; font-weight: bold; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar ul { list-style: none; padding-top: 1rem; }
+.sidebar li { padding: 15px 20px; cursor: pointer; transition: 0.3s; }
+.sidebar li:hover, .sidebar li.active { background: var(--secondary); }
+.sidebar li i { margin-right: 10px; width: 20px; }
+.logout { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1); }
+
+/* Content */
+.content { flex: 1; padding: 2rem; overflow-y: auto; }
+.section { animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+h1 { margin-bottom: 1.5rem; color: var(--primary); border-bottom: 2px solid var(--secondary); display: inline-block; padding-bottom: 5px; }
+
+/* Dashboard Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+.card h3 { color: #777; font-size: 0.9rem; }
+.card p { font-size: 2rem; font-weight: bold; color: var(--secondary); margin-top: 10px; }
+
+/* Forms & Tables */
+.form-group { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+input, select { padding: 10px; border: 1px solid #ddd; border-radius: 4px; flex: 1; }
+button { padding: 10px 20px; background: var(--secondary); color: white; border: none; border-radius: 4px; cursor: pointer; }
+button:hover { background: #2980b9; }
+
+table { width: 100%; border-collapse: collapse; background: white; margin-top: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: var(--primary); color: white; }
+.btn-del { background: #e74c3c; padding: 5px 10px; font-size: 0.8rem; }
+
+/* Invoice Specific */
+.invoice-header { display: flex; justify-content: space-between; margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; }
+.invoice-add-item { display: flex; gap: 10px; margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; }
+.invoice-summary { text-align: right; margin-top: 20px; background: white; padding: 20px; border-radius: 8px; }
+.invoice-summary p { margin: 5px 0; color: #666; }
+.invoice-summary h3 { color: var(--primary); font-size: 1.5rem; margin-top: 10px; }
+.btn-save { background: #27ae60; margin-top: 15px; font-size: 1.1rem; }
+
+/* Print Styles */
+.print-only { display: none; }
+
+@media print {
+    body * { visibility: hidden; }
+    #print-area, #print-area * { visibility: visible; }
+    #print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; display: block; background: white; }
+    
+    .print-header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+    .print-details { display: flex; justify-content: space-between; margin-bottom: 20px; }
+    .print-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    .print-table th, .print-table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .print-total { text-align: right; font-weight: bold; font-size: 1.2rem; }
+    .print-footer { text-align: center; margin-top: 50px; font-size: 0.8rem; color: #666; }
+}
